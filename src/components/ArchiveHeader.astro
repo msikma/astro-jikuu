@@ -1,0 +1,11 @@
+---
+interface Props {
+  main?: boolean;
+}
+---
+<header class:list={['archive-header', Astro.props.main ? 'main' : null]}>
+  <div class="header-text">
+    <h3><slot /></h3>
+  </div>
+  <hr />
+</header>

@@ -1,0 +1,148 @@
+.mdx.embed {
+  --embed-text-size-large: 1.3em;
+  --embed-line-height-large: 1.3;
+  position: relative;
+
+  &.type-twitter-post {
+    astro-embed-tweet {
+      display: block;
+      padding: 1em;
+      margin: 0;
+      border: 1px solid var(--swatch-gray-2);
+      border-radius: var(--border-radius-xl);
+
+      blockquote {
+        margin: 0;
+        padding: 0;
+        background: none;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  &.type-bluesky-post {
+    .bluesky-post-container {
+      --bluesky-color-link: var(--swatch-primary);
+      --bluesky-card-border: 1px solid var(--swatch-gray-2);
+      --bluesky-radius-lg: var(--border-radius-xl);
+      --bluesky-font-size-lg: var(--embed-text-size-large);
+      --bluesky-line-height-normal: var(--embed-line-height-large);
+      --bluesky-color-text-secondary: var(--swatch-gray-4);
+      margin: 0;
+      max-width: unset;
+
+      .post-content {
+        .post-text {
+          margin: 0.65em 0;
+
+          a {
+            &:hover {
+              color: var(--swatch-hover);
+              text-decoration-thickness: 0.1em;
+            }
+          }
+        }
+        .external-link {
+          border-radius: var(--border-radius-l);
+
+          .content {
+            display: flex;
+            flex-direction: column;
+
+            .title, .description, .domain {
+              margin: 0;
+            }
+
+            .title {
+              order: 1;
+            }
+            .description {
+              order: 2;
+            }
+            .domain {
+              order: 3;
+              border-top: 1px solid var(--swatch-gray-2);
+              margin-top: 0.55em;
+              padding-top: 0.25em;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.type-mastodon-post {
+    astro-embed-mastodon::part(root) {
+      --border-radius: var(--border-radius-xl);
+      --border-color: var(--swatch-gray-2);
+      --color-link: var(--swatch-primary);
+    }
+    astro-embed-mastodon::part(content) {
+      font-size: var(--embed-text-size-large) !important;
+      line-height: var(--embed-line-height-large);
+    }
+    astro-embed-mastodon::part(footer) {
+      --color-link: var(--swatch-gray-3);
+      font-size: var(--font-size-small);
+    }
+    astro-embed-mastodon::part(preview-card) {
+      --border-radius: var(--border-radius-l);
+    }
+    astro-embed-mastodon::part(preview-card-image-placeholder) {
+      --background-color-accent: var(--swatch-gray-1);
+    }
+  }
+
+  &.type-youtube {
+    border-radius: var(--border-radius-xl);
+    
+    h3 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 5;
+      color: var(--swatch-white);
+      pointer-events: none;
+
+      // Note: these styles are designed to mimic Youtube.
+      font-size: 18px !important;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      text-shadow: 0 0 2px rgba(0,0,0,.5);
+      font-weight: 400 !important;
+      margin: 0 !important;
+      left: calc(3.45em - 50px);
+      padding-left: 50px;
+      top: 0.4em;
+      line-height: 50px;
+
+      &::before {
+        position: absolute;
+        top: 5px;
+        left: 0;
+        content: '';
+        width: 40px;
+        height: 40px;
+        background: rgb(255 255 255 / 0.2);
+        border: 1px solid rgb(255 255 255 / 0.2);
+        box-sizing: border-box;
+        border-radius: 50em;
+      }
+    }
+    lite-youtube {
+      max-width: unset !important;
+      border-radius: var(--border-radius-l);
+    }
+
+    // Hide the preview title once the video loads.
+    &:has(iframe) {
+      h3 {
+        display: none;
+      }
+    }
+  }
+}

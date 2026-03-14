@@ -1,0 +1,39 @@
+---
+import {type CollectionEntry} from 'astro:content';
+import ArticleDate from '@jikuu/components/ArticleDate.astro';
+import TagItem from '@jikuu/components/TagItem.astro';
+
+interface Props {
+  postsPerMonth: [string, CollectionEntry<'post'>[]][]
+}
+
+const {postsPerMonth} = Astro.props;
+---
+<div class="archive-wrapper">
+  <table class="archive-table with-headers">
+    <tbody>
+      {postsPerMonth.map(([monthHeader, posts]) => (
+        <Fragment>
+          <tr class="header">
+            <th colspan="3">{monthHeader}</th>
+          </tr>
+          {posts.map(post => (
+            <tr>
+              <td class="article-title-col">
+                <a href={`/post/${post.id}`}>{post.data.title ?? post.data.archiveTitle ?? 'Untitled'}</a>
+              </td>
+              <td class="article-tags-col">
+                {(post.data.tags ?? []).map(tag => (
+                  <TagItem term={tag} />
+                ))}
+              </td>
+              <td class="article-pubdate-col">
+                <ArticleDate date={post.data.pubDate} useISOFormat />
+              </td>
+            </tr>
+          ))}
+        </Fragment>
+      ))}
+    </tbody>
+  </table>
+</div>

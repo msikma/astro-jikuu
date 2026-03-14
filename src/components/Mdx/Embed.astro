@@ -1,0 +1,43 @@
+---
+import {YouTube, BlueskyPost, Gist, LinkPreview, MastodonPost, Tweet} from 'astro-embed';
+
+type Props = {
+  target: string;
+  type?: 'youtube' | 'gist' | 'bluesky-post' | 'mastodon-post' | 'twitter-post';
+  title?: string;
+}
+
+function getEmbedComponent(type: string) {
+  let EmbedComponent;
+  switch (type) {
+    case 'link-preview':
+      EmbedComponent = LinkPreview;
+      break;
+    case 'bluesky-post':
+      EmbedComponent = BlueskyPost;
+      break;
+    case 'mastodon-post':
+      EmbedComponent = MastodonPost;
+      break;
+    case 'twitter-post':
+      EmbedComponent = Tweet;
+      break;
+    case 'youtube':
+      EmbedComponent = YouTube;
+      break;
+    case 'gist':
+      EmbedComponent = Gist;
+      break;
+    default:
+      throw new Error(`Invalid embed type: ${type}`)
+  }
+  return EmbedComponent;
+}
+
+const {target, title, type = 'link-preview'} = Astro.props;
+const EmbedComponent = getEmbedComponent(type);
+---
+<div class:list={['mdx', 'embed', `type-${type}`]}>
+  {(title && type === 'youtube') && <h3>{title}</h3>}
+  <EmbedComponent id={target} />
+</div>

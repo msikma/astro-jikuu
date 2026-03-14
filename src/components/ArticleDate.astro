@@ -1,0 +1,13 @@
+---
+import {getISODateTimestamp, getHybridTimestamp} from '@jikuu/util/time.ts';
+
+interface Props {
+  date: Date | undefined;
+  useISOFormat?: boolean;
+}
+
+const {date, useISOFormat = false} = Astro.props;
+---
+<time datetime={date ? date.toISOString() : null}>
+  {useISOFormat ? getISODateTimestamp(date) : getHybridTimestamp(date)}
+</time>

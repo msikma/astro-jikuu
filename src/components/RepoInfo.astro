@@ -1,0 +1,17 @@
+---
+import {getISODateTimestamp} from '@jikuu/util/time.ts';
+import {type RepoInfo} from '@jikuu/util/repo.ts';
+
+interface Props {
+  repoInfo: RepoInfo;
+}
+
+const {name, version, repoCommitBase, repoInfo} = Astro.props.repoInfo;
+---
+{repoInfo != null && (
+  <time datetime={repoInfo.date.toISOString()} title={getISODateTimestamp(repoInfo.date)} data-name={name} data-version={version}>
+    <a href={`${repoCommitBase}${repoInfo.hash}`} class="git-status">
+      <span class="branch">{repoInfo.branch}</span>-<span class="count">{repoInfo.count}</span> [<span class="hash">{repoInfo.shortHash}</span>]
+    </a>
+  </time>
+)}

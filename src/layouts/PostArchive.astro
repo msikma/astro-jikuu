@@ -1,0 +1,13 @@
+---
+import {type CollectionEntry} from 'astro:content';
+import BaseLayout from '@jikuu/components/BaseLayout.astro';
+
+interface Props {
+  title?: string;
+}
+
+const {title} = Astro.props;
+---
+<BaseLayout title={title}>
+  <slot />
+</BaseLayout>

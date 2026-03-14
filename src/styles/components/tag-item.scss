@@ -1,0 +1,125 @@
+:root {
+  --color-white: #ffffff;
+
+  --color-gray-dark: #555252;
+  --color-gray-medium: #999696;
+  --color-gray-light: #f3f0f0;
+
+  --color-red-dark: #6d110d;
+  --color-red-medium: #df4341;
+  --color-red-light: #ffecee;
+
+  --color-orange-dark: #693614;
+  --color-orange-medium: #fd974d;
+  --color-orange-light: #ffede6;
+
+  --color-yellow-dark: #725318;
+  --color-yellow-medium: #edc537;
+  --color-yellow-light: #fff1ce;
+
+  --color-green-dark: #005f0b;
+  --color-green-medium: #52d356;
+  --color-green-light: #dfffdc;
+
+  --color-aqua-dark: #00563a;
+  --color-aqua-medium: #29ca9a;
+  --color-aqua-light: #e0fbee;
+
+  --color-cyan-dark: #004d69;
+  --color-cyan-medium: #00c1de;
+  --color-cyan-light: #e1f7ff;
+
+  --color-bondi-dark: #003f73;
+  --color-bondi-medium: #25adea;
+  --color-bondi-light: #e4f6ff;
+
+  --color-blue-dark: #00327c;
+  --color-blue-medium: #1f85eb;
+  --color-blue-light: #e7f6ff;
+
+  --color-purple-dark: #431a6e;
+  --color-purple-medium: #8d62e4;
+  --color-purple-light: #f4f2ff;
+
+  --color-magenta-dark: #561054;
+  --color-magenta-medium: #ba4cbf;
+  --color-magenta-light: #feeaff;
+
+  --color-pink-dark: #660c3d;
+  --color-pink-medium: #f9569c;
+  --color-pink-light: #ffecf4;
+
+  --color-blueGray-dark: #35355d;
+  --color-blueGray-medium: #8383ab;
+  --color-blueGray-light: #f2f2ff;
+
+  --color-lime-dark: #617218;
+  --color-lime-medium: #a5d134;
+  --color-lime-light: #f3ffce;
+
+  --color-brown-dark: #7a3515;
+  --color-brown-medium: #dc9777;
+  --color-brown-light: #ffede5;
+}
+
+$tag-colors: (
+  gray,
+  red,
+  orange,
+  yellow,
+  green,
+  aqua,
+  cyan,
+  bondi,
+  blue,
+  purple,
+  magenta,
+  pink,
+  blueGray,
+  lime,
+  brown
+);
+
+.tag-item {
+  font-weight: bold;
+  display: inline-block;
+  border-radius: var(--border-radius-m);
+  padding: 0.1em 0.3em;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(5, 2, 2, 0.08) rgba(5, 2, 2, 0.08) rgba(5, 2, 2, 0.22);
+  border-image: none;
+
+  span {
+    color: var(--swatch-white);
+  }
+
+  &.hash {
+    span {
+      &::before {
+        content: '#';
+      }
+    }
+  }
+
+  &:hover {
+    opacity: 0.8;
+    text-decoration: none;
+    border-color: rgba(5, 2, 2, 0.2) rgba(5, 2, 2, 0.2) rgba(5, 2, 2, 0.3);
+  }
+
+  @each $name in $tag-colors {
+    // The compiler complains that color names may be treated as values rather than strings.
+    // Cast it to string to silence the warning.
+    $name: "" + $name;
+    &.color-#{$name} {
+      background-color: var(--color-#{$name}-medium);
+    }
+    &.color-#{$name}.light {
+      background-color: var(--color-#{$name}-light);
+    }
+    &.color-#{$name}.dark {
+      background-color: var(--color-#{$name}-dark);
+    }
+  }
+}

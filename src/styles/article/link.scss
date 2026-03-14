@@ -1,0 +1,36 @@
+.mdx.link {
+  --link-color: var(--swatch-primary);
+  position: relative;
+  display: block;
+  padding: 1em;
+  text-decoration: none;
+
+  .url-header {
+    margin: 0;
+    font-weight: bold;
+    color: var(--swatch-black);
+    font-size: var(--font-size-small);
+  }
+
+  h3 {
+    margin: 0.35em 0 !important;
+    font-size: 1.5em !important;
+  }
+
+  &::before {
+    content: '';
+    background: var(--link-color);
+    border-radius: var(--border-radius-l);
+    opacity: 0.1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+  }
+
+  &:hover {
+    --link-color: var(--swatch-hover);
+  }
+}

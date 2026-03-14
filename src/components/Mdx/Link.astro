@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string;
+  title: string;
+}
+const {title, href} = Astro.props;
+---
+<a href={href} class="mdx link">
+  <aside>
+    <p class="url-header">old-games.com</p>
+    <h3>{title}</h3>
+    <div class:list={['description', 'prose']}><slot /></div>
+  </aside>
+</a>

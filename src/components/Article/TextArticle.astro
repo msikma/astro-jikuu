@@ -1,0 +1,47 @@
+---
+import {Image} from 'astro:assets';
+import type {CollectionEntry} from 'astro:content';
+import ArticleDate from '../ArticleDate.astro';
+import ArticleByline from '../ArticleByline.astro';
+import ArticleTags from '../ArticleTags.astro';
+import ArticleWrapper from '../ArticleWrapper.astro';
+
+interface Props {
+  postItem: CollectionEntry<'post'> | CollectionEntry<'page'>;
+  showMeta?: boolean;
+}
+
+const {id, collection, data} = Astro.props.postItem;
+const {title, description, pubDate, updatedDate, type, heroImage, author, tags = false} = data;
+const {showMeta = true} = Astro.props;
+const postLink = `/${collection}/${id}`;
+
+const showTopMeta = title && showMeta;
+---
+<ArticleWrapper type={type}>
+  {title && (
+    <a href={postLink} slot={title ? 'title' : ''}>{title}</a>
+  )}
+  {showTopMeta && (
+    <Fragment slot={showTopMeta ? 'meta-top' : ''}>
+      <p class="date">
+        <ArticleDate date={pubDate} />
+      </p>
+    </Fragment>
+  )}
+  <slot />
+  {showMeta && (
+    <Fragment slot={showMeta ? 'meta-bottom' : ''}>
+      <p class="permalink">
+        <a href={postLink}>
+          <ArticleByline date={pubDate} author={author} includeAbsolute={!showTopMeta} />
+        </a>
+      </p>
+      {tags && (
+        <p class="tags">
+          <ArticleTags tags={tags} />
+        </p>
+      )}
+    </Fragment>
+  )}
+</ArticleWrapper>

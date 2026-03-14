@@ -1,0 +1,160 @@
+.layout {
+  .page {
+    .sidebar {
+      .section {
+        h3 {
+          font-size: 1em;
+          margin: 0 0 0.5em 0;
+        }
+        &.with-nav {
+          h3 {
+            margin: 0;
+          }
+        }
+        small {
+          display: block;
+
+          a {
+            color: var(--swatch-black);
+            text-decoration: none;
+              
+            &:hover,
+            &:focus {
+              color: var(--swatch-hover);
+            }
+
+            &:visited {
+              color: var(--swatch-black);
+
+              &:hover,
+              &:focus {
+                color: var(--swatch-hover);
+              }
+            }
+          }
+        }
+      }
+
+      nav {
+        margin-bottom: calc(0.575em + 1px);
+
+        .nav-group {
+          margin: calc(0.575em - 0.35em) 0 calc(0.575em - 0.35em);
+          padding: 0 0 1px 0;
+
+          &:not(:has(.active)) {
+            padding-top: calc(0.35em + 1px);
+          }
+
+          .navlink {
+            display: block;
+
+            a {
+              background: var(--swatch-white);
+              line-height: 1.143em;
+              margin-bottom: -1px;
+              position: relative;
+              border: 1px solid var(--swatch-black);
+              text-decoration: none;
+              display: block;
+
+              span {
+                border: none;
+                display: block;
+                padding: calc(0.286em + 1px) 0.643em;
+                color: var(--swatch-black);
+                margin: -1px;
+
+                .icon {
+                  display: none;
+                  vertical-align: text-top;
+                }
+              }
+
+              &:hover {
+                border-color: var(--swatch-primary);
+                z-index: 5;
+
+                span {
+                  color: var(--swatch-primary);
+                }
+              }
+            }
+            &.active {
+              a {
+                background: var(--dotted-background);
+                background-size: 2px 2px;
+                background-color: var(--swatch-gray-2);
+                image-rendering: pixelated;
+                border: none;
+                padding: 1px;
+                top: 1px;
+                margin-bottom: 0.35em;
+                z-index: 10;
+
+                span {
+                  border: 1px solid var(--swatch-black);
+                  padding: 0.286em 0.643em;
+                  margin: -1px;
+                  background: var(--swatch-white);
+                  color: var(--swatch-black);
+                  position: relative;
+                  top: -3px;
+                  left: -3px;
+
+                  .icon {
+                    display: inline;
+                  }
+
+                  &::after {
+                    content: ' >'
+                  }
+                }
+
+                &:hover {
+                  background: var(--swatch-primary);
+
+                  span {
+                    color: var(--swatch-primary);
+                    border-color: var(--swatch-primary);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .links {
+        margin: 0.35em 0;
+        padding: 0;
+        list-style: none;
+
+        .link {
+          display: block;
+          padding: 0.1em 0;
+          margin: 0;
+          text-decoration: none;
+
+          > a {
+            color: var(--swatch-primary);
+
+            &:hover {
+              color: var(--swatch-hover);
+              text-decoration: none;
+            }
+
+            svg {
+              display: inline-block;
+              user-select: none;
+              vertical-align: text-bottom;
+            }
+            span {
+              margin-left: 0.5ch;
+            }
+          }
+        }
+      }
+    }
+  }
+}

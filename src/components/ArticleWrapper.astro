@@ -1,0 +1,27 @@
+---
+interface Props {
+  type?: string;
+}
+const {type} = Astro.props;
+---
+<article class:list={['article', {[`type-${type}`]: type}]}>
+  <header>
+    {Astro.slots.has('title') && (
+      <h2 class="article-title"><slot name="title" /></h2>
+    )}
+    {Astro.slots.has('meta-top') && (
+      <div class="meta top"><slot name="meta-top" /></div>
+    )}
+  </header>
+  <main>
+    <div class="prose">
+      <slot />
+    </div>
+  </main>
+  <footer>
+    {Astro.slots.has('meta-bottom') && (
+      <div class="meta bottom"><slot name="meta-bottom" /></div>
+    )}
+  </footer>
+  <hr class="main" />
+</article>

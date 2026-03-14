@@ -1,0 +1,42 @@
+---
+import RepoInfo from '../RepoInfo.astro';
+import NavLink from './NavLink.astro';
+import BioLinks from './BioLinks.astro';
+import {getRepoInfo} from '@jikuu/util/repo.ts';
+import {SITE_BIO} from '@jikuu/const.ts'
+
+const repoInfo = await getRepoInfo();
+const currentYear = new Date().getUTCFullYear();
+---
+<aside>
+  <div class="section">
+    <div class="bio">
+      <div class="body-content">
+        <p>{SITE_BIO}</p>
+      </div>
+      <BioLinks />
+    </div>
+    <hr />
+  </div>
+  <div class="section with-nav">
+    <h3>ナビゲーション</h3>
+    <nav>
+      <div class="nav-group">
+        <NavLink href="/">Home</NavLink>
+        <NavLink href="/archive" forPosts>Archive</NavLink>
+        <NavLink href="/tags" forTags>Tags</NavLink>
+      </div>
+      <div class="nav-group">
+        <NavLink href="/about">About me</NavLink>
+        <NavLink href="/stuff">Stuff</NavLink>
+      </div>
+    </nav>
+    <hr />
+  </div>
+  <div class="section">
+    <h3>© 2008–{currentYear}</h3>
+    <small>
+      <RepoInfo repoInfo={repoInfo} />
+    </small>
+  </div>
+</aside>

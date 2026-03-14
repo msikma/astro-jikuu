@@ -1,0 +1,17 @@
+---
+import PostArchive from '@jikuu/layouts/PostArchive.astro';
+import ArchiveTable from '@jikuu/components/ArchiveTable.astro';
+import ArticleWrapper from '@jikuu/components/ArticleWrapper.astro';
+import {getPosts, wrapPostsPerMonth} from '@jikuu/data/post.ts';
+
+const posts = await getPosts();
+const postsPerMonth = wrapPostsPerMonth(posts)
+
+---
+<PostArchive>
+  <ArticleWrapper>
+    <Fragment slot="title">Archive</Fragment>
+    <p class="archive-date-range" slot="meta-top">asdf.</p>
+    <ArchiveTable postsPerMonth={postsPerMonth}>
+  </ArticleWrapper>
+</PostArchive>

@@ -1,0 +1,14 @@
+---
+import {getMetaByline} from '@jikuu/util/meta.ts';
+
+interface Props {
+  author: string | undefined;
+  date: Date;
+  includeAbsolute?: boolean;
+}
+
+const {author, date, includeAbsolute = false} = Astro.props;
+---
+<Fragment>
+  {getMetaByline(author, date, includeAbsolute)}
+</Fragment>

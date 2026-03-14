@@ -1,0 +1,58 @@
+.article {
+  header {
+    h1, h2, h3 {
+      font-size: 2em;
+      line-height: 1.15em;
+      position: relative;
+      margin: 0 0 0.3em;
+      font-weight: normal;
+
+      a {
+        color: var(--swatch-black);
+
+        &:hover {
+          color: var(--swatch-primary);
+          text-decoration: none;
+        }
+      }
+    }
+    h3 {
+      font-size: 1.35em;
+      line-height: 1.15em;
+    }
+  }
+
+  main {
+  }
+
+  .meta {
+    color: var(--swatch-gray-3);
+
+    a {
+      color: var(--swatch-gray-3);
+
+      &:hover {
+        color: var(--swatch-hover);
+        text-decoration: underline;
+        text-decoration-thickness: 0.1em;
+      }
+    }
+
+    p {
+      margin: 0;
+    }
+
+    &.top {
+      margin-bottom: 0.8em;
+    }
+    &.bottom {
+      font-size: var(--font-size-small);
+      line-height: 1.8em;
+      margin-top: 0.8em;
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
+}

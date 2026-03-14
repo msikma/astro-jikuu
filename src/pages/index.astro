@@ -1,0 +1,22 @@
+---
+import {type CollectionEntry, getCollection, render} from 'astro:content';
+import {getPosts} from '@jikuu/data/post.ts';
+import TextArticle from '@jikuu/components/Article/TextArticle.astro';
+import PostArchive from '@jikuu/layouts/PostArchive.astro';
+
+const posts = await getPosts();
+
+const renderedPosts = await Promise.all(
+  posts.map(async (post) => {
+    const {Content} = await render(post);
+    return {post, Content};
+  })
+);
+---
+<PostArchive>
+  {renderedPosts.map(({post, Content}) => (      
+    <TextArticle postItem={post}>
+      <Content />
+    </TextArticle>
+  ))}
+</PostArchive>

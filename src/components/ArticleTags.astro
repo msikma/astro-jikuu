@@ -1,0 +1,19 @@
+---
+import {slugify} from '@jikuu/util/data.ts';
+import {getMetaTagsPrefix} from '@jikuu/util/meta.ts';
+
+interface Props {
+  tags: string[];
+}
+
+const {tags} = Astro.props;
+---
+<Fragment>
+  {getMetaTagsPrefix()}
+  {tags.map(tag => (
+    <Fragment>
+      <a class="tag" href={`/tag/${slugify(tag)}`}><span><span>#</span>{tag}</span></a>
+      {' '}
+    </Fragment>
+  ))}
+</Fragment>

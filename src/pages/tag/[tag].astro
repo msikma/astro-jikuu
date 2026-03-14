@@ -1,0 +1,47 @@
+---
+import {getCollection, render} from 'astro:content';
+import TextArticle from '@jikuu/components/Article/TextArticle.astro';
+import ArchiveHeader from '@jikuu/components/ArchiveHeader.astro';
+import {slugify} from '@jikuu/util/data.ts';
+import {getTagArchiveHeader} from '@jikuu/util/meta.ts';
+import PostArchive from '@jikuu/layouts/PostArchive.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('post')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  const tagSet = new Set<string>();
+
+  for (const post of posts) {
+    for (const tag of post.data.tags ?? []) {
+      tagSet.add(tag);
+    }
+  }
+
+  return [...tagSet].map((tag) => ({
+    params: {tag: slugify(tag)},
+    props: {
+      tag,
+      posts: posts.filter(post => post.data.tags?.includes(tag))
+    },
+  }));
+}
+
+const {tag, posts} = Astro.props;
+
+const renderedPosts = await Promise.all(
+  posts.map(async (post) => {
+    const {Content} = await render(post);
+    return {post, Content};
+  })
+);
+---
+<PostArchive title={`Posts tagged "${tag}"`}>
+  <ArchiveHeader>{getTagArchiveHeader(tag)}</ArchiveHeader>
+  {renderedPosts.map(({post, Content}) => (      
+    <TextArticle postItem={post}>
+      <Content />
+    </TextArticle>
+  ))}
+</PostArchive>

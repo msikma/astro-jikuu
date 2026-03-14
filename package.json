@@ -1,0 +1,43 @@
+{
+  "name": "@msikma/astro-jikuu",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "public",
+    "src",
+    "astro.config.mjs",
+    "tsconfig.json",
+    "readme.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msikma/astro-jikuu.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.13",
+    "@astrojs/prism": "^4.0.0",
+    "@astrojs/rss": "^4.0.17",
+    "@astrojs/sitemap": "^3.7.0",
+    "@shikijs/themes": "^4.0.2",
+    "astro": "^5.17.1",
+    "astro-embed": "^0.12.0",
+    "normalize.css": "^8.0.1",
+    "rehype-pretty-code": "^0.14.3",
+    "sharp": "^0.34.3",
+    "shiki": "^4.0.2",
+    "slugify": "^1.6.6"
+  },
+  "devDependencies": {
+    "sass": "^1.97.3"
+  }
+}

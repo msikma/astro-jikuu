@@ -1,0 +1,21 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & {
+  forPosts?: boolean;
+  forTags?: boolean;
+};
+
+const {href, class: className, forPosts = false, forTags = false, ...props} = Astro.props;
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
+const subpath = pathname.match(/[^\/]+/g);
+const isCurrent = href === pathname || href === '/' + (subpath?.[0] || '');
+const isPostURL = Astro.url.pathname.includes('/post/');
+const isTagURL = Astro.url.pathname.includes('/tag/');
+const isActive = isCurrent || (forPosts && isPostURL) || (forTags && isTagURL);
+---
+<div class:list={['navlink', {active: isActive}]}>
+  <a href={href} class:list={[className]} {...props}>
+    <span><slot /></span>
+  </a>
+</div>

@@ -1,0 +1,14 @@
+{
+  "name": "0x80004003",
+  "short_name": "0x8",
+  "icons": [
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#006AFF",
+  "background_color": "#FFFFFF",
+  "display": "standalone"
+}

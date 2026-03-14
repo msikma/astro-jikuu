@@ -1,0 +1,24 @@
+---
+import {pickArray} from '@jikuu/util/prng.ts';
+import {slugify} from '@jikuu/util/data.ts';
+
+interface Props {
+  term: string;
+  hash?: boolean;
+  color?: string;
+}
+
+// Number of colors we can randomly pick from.
+const colors = ['red', 'orange', 'yellow', 'green', 'aqua', 'cyan', 'bondi', 'blue', 'purple', 'magenta', 'pink', 'blueGray', 'lime', 'brown'];
+
+const {term, color, hash = true} = Astro.props;
+
+const slug = slugify(term);
+const randomColor = pickArray<string>(slug, colors);
+---
+<Fragment>
+  <a class:list={['tag-item', `color-${color ?? randomColor}`, {hash}]} data-term={term} href={`/tag/${slug}`}>
+    <span class="term">{term}</span>
+  </a>
+  {' '}
+</Fragment>

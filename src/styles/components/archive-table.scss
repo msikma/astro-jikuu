@@ -1,0 +1,28 @@
+.archive-wrapper {
+  margin-left: -0.6em;
+  margin-right: -0.6em;
+  
+  .archive-table {
+    .article-title-col {
+      border-right-width: 0 !important;
+    }
+    .article-tags-col {
+      padding: 0 !important;
+      font-size: 0.85em;
+      border-right-style: dotted;
+    }
+    .article-pubdate-col {
+      width: 1%;
+      white-space: nowrap;
+    }
+  }
+
+  &.tags {
+    .archive-table {
+      .tag-list {
+        padding-left: 0.35em;
+        border-right-style: dotted;
+      }
+    }
+  }
+}

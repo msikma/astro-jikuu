@@ -1,0 +1,17 @@
+---
+import {type CollectionEntry} from 'astro:content';
+import TextArticle from '@jikuu/components/Article/TextArticle.astro';
+import BaseLayout from '@jikuu/components/BaseLayout.astro';
+
+interface Props {
+  postItem: CollectionEntry<'post'> | CollectionEntry<'page'>;
+  showMeta?: boolean;
+}
+
+const {postItem, showMeta = true} = Astro.props;
+---
+<BaseLayout title={postItem.data.title} description={postItem.data.description}>
+  <TextArticle postItem={postItem} showMeta={showMeta}>
+    <slot />
+  </TextArticle>
+</BaseLayout>

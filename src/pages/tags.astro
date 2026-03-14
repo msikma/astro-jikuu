@@ -1,0 +1,48 @@
+---
+import {type CollectionEntry, getCollection, render} from 'astro:content';
+import ArticleWrapper from '@jikuu/components/ArticleWrapper.astro';
+import {slugify} from '@jikuu/util/data.ts';
+import {getTagArchiveHeader} from '@jikuu/util/meta.ts';
+import PostArchive from '@jikuu/layouts/PostArchive.astro';
+import TagItem from '@jikuu/components/TagItem.astro';
+import {SITE_DESCRIPTION, SITE_TITLE} from '../const.ts';
+
+const posts = await getCollection('post');
+
+const tagMap = new Map<string, CollectionEntry<'post'>[]>();
+
+for (const post of posts) {
+  for (const tag of post.data.tags ?? []) {
+    if (!tagMap.has(tag)) {
+      tagMap.set(tag, []);
+    }
+    tagMap.get(tag)!.push(post);
+  }
+}
+
+const tags = [...tagMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<PostArchive>
+  <ArticleWrapper>
+    <Fragment slot="title">Tags</Fragment>
+    <p class="count" slot="meta-top">Listing <span class="amount">{tags.length}</span> tags.</p>
+    <Fragment>
+      <div class="archive-wrapper tags">
+        <table class="archive-table with-headers">
+          <tbody>
+            <tr class="header">
+              <th>Name</th>
+              <th>Count</th>
+            </tr>
+            {tags.map(([tagName, posts]) => (
+              <tr>
+                <td class="tag-list"><TagItem term={tagName} /></td>
+                <td>{posts.length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Fragment>
+  </ArticleWrapper>
+</PostArchive>
